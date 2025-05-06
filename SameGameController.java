@@ -1,14 +1,14 @@
-import java.awt.Color;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.concurrent.atomic.AtomicInteger;
 import javax.swing.*;
 
-public class SameGameController extends JDialog {
-
+public class SameGameController extends JFrame {
     private SameGameModel sameGameModel;
     private SameGameView sameGameView;
-    
-    
+    private AtomicInteger points;
+    private JLabel scoreLabel;
+
     public void printPlayingField() {
         for (int row = 0; row < sameGameModel.getSize(); row++) {
             for (int col = 0; col < sameGameModel.getSize(); col++) {
@@ -26,22 +26,55 @@ public class SameGameController extends JDialog {
                 } else if (cell.equals(Color.MAGENTA)) {
                     System.out.print(" M ");
                 } else {
-                    System.out.print(" ? "); // Unknown color
+                    System.out.print(" ? ");
                 }
             }
             System.out.println();
         }
     }
 
-   
-    
-
     public SameGameController() {
         sameGameModel = new SameGameModel();
         sameGameView = new SameGameView(sameGameModel);
-        //for debugging
-        System.out.println("Initial playing field");
-        printPlayingField();
+        points = new AtomicInteger(0);
+        scoreLabel = new JLabel("Points: " + points.get());
+
+        setLayout(new BorderLayout());
+
+        JPanel topPanel = new JPanel(new FlowLayout());
+        JButton easyMode = new JButton("Easy");
+        JButton mediumMode = new JButton("Medium");
+        JButton hardMode = new JButton("Hard");
+
+        topPanel.add(easyMode);
+        topPanel.add(mediumMode);
+        topPanel.add(hardMode);
+        topPanel.add(scoreLabel);
+
+        add(topPanel, BorderLayout.NORTH);
+        add(sameGameView, BorderLayout.CENTER);
+
+        easyMode.addActionListener(e -> {
+            sameGameModel.setDifficulty(2);
+            points.set(0);
+            scoreLabel.setText("Points: 0");
+            sameGameView.repaint();
+        });
+
+        mediumMode.addActionListener(e -> {
+            sameGameModel.setDifficulty(3);
+            points.set(0);
+            scoreLabel.setText("Points: 0");
+            sameGameView.repaint();
+        });
+
+        hardMode.addActionListener(e -> {
+            sameGameModel.setDifficulty(4);
+            points.set(0);
+            scoreLabel.setText("Points: 0");
+            sameGameView.repaint();
+        });
+
         sameGameView.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -49,27 +82,29 @@ public class SameGameController extends JDialog {
                 int y = e.getY();
                 int row = y / sameGameModel.getBOX_SIZE();
                 int col = x / sameGameModel.getBOX_SIZE();
-                
 
                 if (sameGameModel.isRemovable(row, col)) {
-                    System.out.println("Group at (" + row + ", " + col + ") is removable.");
-                    sameGameModel.removeGroup(row,col);
+                    int score = sameGameModel.calculateScore(row, col);
+                    sameGameModel.removeGroup(row, col);
+                    points.addAndGet(score);
+                    scoreLabel.setText("Points: " + points.get());
                     sameGameView.repaint();
-                    // For debugging
-                    System.out.println("Field after current move");
+
+                    System.out.println("Field after move:");
                     printPlayingField();
                     System.out.println(sameGameModel.emptyColumn());
-                    
                 } else {
                     System.out.println("Cell at (" + row + ", " + col + ") is not removable.");
+                }
+
+                if (sameGameModel.isGameOver()) {
+                    System.out.println("Game is over, better luck next time!");
                 }
             }
         });
 
-
-        add(sameGameView);
         pack();
-        setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
     }
 
