@@ -86,10 +86,10 @@ public class SameGameModel {
     }
 
     public String emptyColumn() {
-        for (int col = 0; col < size; col++) {
+        for (int col = size-1; col >= 0; col--) {
             if (cells[size - 1][col] == null) {
                 shiftColumnsLeftFrom(col);
-                return "Shifted left from empty column at " + col;
+                //return "Shifted left from empty column at " + col;
             }
         }
         return "No empty columns in the last row";
