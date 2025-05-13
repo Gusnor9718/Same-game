@@ -8,6 +8,7 @@ public class SameGameController extends JFrame {
     private SameGameView sameGameView;
     private AtomicInteger points;
     private JLabel scoreLabel;
+    //sameGameModel.addObserver(new SoundObserver());
 
     public void printPlayingField() {
         for (int row = 0; row < sameGameModel.getSize(); row++) {
@@ -34,6 +35,7 @@ public class SameGameController extends JFrame {
     }
 
     public SameGameController() {
+    
         sameGameModel = new SameGameModel();
         sameGameView = new SameGameView(sameGameModel);
         points = new AtomicInteger(0);
@@ -45,13 +47,22 @@ public class SameGameController extends JFrame {
         JButton easyMode = new JButton("Easy");
         JButton mediumMode = new JButton("Medium");
         JButton hardMode = new JButton("Hard");
+<<<<<<< HEAD
+=======
+        JButton expertMode = new JButton("Expert");
+>>>>>>> 1d9a0036c6b1043f0d9066c6ac2d22789aa485a8
         JButton hint = new JButton("Hint");
 
         topPanel.add(easyMode);
         topPanel.add(mediumMode);
         topPanel.add(hardMode);
+<<<<<<< HEAD
+=======
+        topPanel.add(expertMode);
+>>>>>>> 1d9a0036c6b1043f0d9066c6ac2d22789aa485a8
         topPanel.add(hint);
         topPanel.add(scoreLabel);
+        
 
         add(topPanel, BorderLayout.NORTH);
         add(sameGameView, BorderLayout.CENTER);
@@ -74,14 +85,35 @@ public class SameGameController extends JFrame {
             sameGameModel.setDifficulty(4);
             points.set(0);
             scoreLabel.setText("Points: 0");
+            
             sameGameView.repaint();
         });
 
+<<<<<<< HEAD
         hint.addActionListener(e -> {
             int x = sameGameModel.findMaxConnected();
             System.out.println(x);
             //countConnected
         });
+=======
+        expertMode.addActionListener(e -> {
+            sameGameModel.setDifficulty(5);
+            points.set(0);
+            scoreLabel.setText("Points: 0");
+            sameGameView.repaint();
+        });
+        hint.addActionListener(e -> {
+
+            sameGameModel.findLargestConnectedComponent();
+            sameGameView.repaint();
+
+        });
+      
+        
+      
+    
+
+>>>>>>> 1d9a0036c6b1043f0d9066c6ac2d22789aa485a8
 
         sameGameView.addMouseListener(new MouseAdapter() {
             @Override
@@ -90,12 +122,15 @@ public class SameGameController extends JFrame {
                 int y = e.getY();
                 int row = y / sameGameModel.getBOX_SIZE();
                 int col = x / sameGameModel.getBOX_SIZE();
+                
 
                 if (sameGameModel.isRemovable(row, col)) {
                     int score = sameGameModel.calculateScore(row, col);
+
                     sameGameModel.removeGroup(row, col);
                     points.addAndGet(score);
                     scoreLabel.setText("Points: " + points.get());
+                  
                     sameGameView.repaint();
 
                     System.out.println("Field after move:");
@@ -106,8 +141,14 @@ public class SameGameController extends JFrame {
                 }
 
                 if (sameGameModel.isGameOver()) {
+                   
                     System.out.println("Game is over, better luck next time!");
                 }
+                if(sameGameModel.isGameWon()){
+                    System.out.println("Winner");
+                }
+
+
             }
         });
 
@@ -118,5 +159,37 @@ public class SameGameController extends JFrame {
 
     public static void main(String[] args) {
         /*SameGameController hej =*/ new SameGameController();
+    }
+
+    public SameGameModel getSameGameModel() {
+        return sameGameModel;
+    }
+
+    public void setSameGameModel(SameGameModel sameGameModel) {
+        this.sameGameModel = sameGameModel;
+    }
+
+    public SameGameView getSameGameView() {
+        return sameGameView;
+    }
+
+    public void setSameGameView(SameGameView sameGameView) {
+        this.sameGameView = sameGameView;
+    }
+
+    public AtomicInteger getPoints() {
+        return points;
+    }
+
+    public void setPoints(AtomicInteger points) {
+        this.points = points;
+    }
+
+    public JLabel getScoreLabel() {
+        return scoreLabel;
+    }
+
+    public void setScoreLabel(JLabel scoreLabel) {
+        this.scoreLabel = scoreLabel;
     }
 }

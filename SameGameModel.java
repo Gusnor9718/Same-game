@@ -1,21 +1,23 @@
 import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class SameGameModel {
     private final int BOX_SIZE = 60;
     private int size;
     private Color[][] cells;
-    private boolean[][] marked;
-    //private int row;
-    //private int col;
 
     public SameGameModel() {
         size = 10;
         cells = new Color[10][10];
         marked = false;
         fillRandomColors();
+        largestGroup = new boolean[size][size];  // Initialize the largest group tracker
+       
     }
 
+        
     private void fillRandomColors() {
         Color[] palette = {Color.RED, Color.BLUE, Color.GREEN, Color.YELLOW, Color.MAGENTA};
         Random rand = new Random();
@@ -28,9 +30,13 @@ public class SameGameModel {
     }
 
     public void setDifficulty(int val){
-        if (val < 0 || val > 4) {
+       
+         if (val < 0 || val > 5) {
             throw new IllegalArgumentException("Difficulty must be between 1 and 4");
         }
+        
+        
+        
         Color[] palette = {Color.RED, Color.BLUE, Color.GREEN, Color.YELLOW, Color.MAGENTA};
         Random rand = new Random();
 
@@ -70,6 +76,7 @@ public class SameGameModel {
 
         removeConnected(x, y, targetColor, visited);
         updatePosistion();
+        notifyObservers("group_removed");
     }
 
     public void updatePosistion(){
@@ -138,6 +145,71 @@ public class SameGameModel {
             + countConnected(x, y - 1, targetColor, visited);
     }
 
+    public boolean isMarked(int row, int col) {
+
+        return largestGroup[row][col];
+    }
+    public void clearMarked() {
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                largestGroup[i][j] = false;
+            }
+        }
+    }
+    
+
+    public void findLargestConnectedComponent() {
+        maxConnectedCount = 0;  
+        largestGroup = new boolean[size][size];  // Reset the largest group tracker
+        boolean[][] visited = new boolean[size][size];  // To keep track of visited cells
+    
+        // Iterate through every cell
+        for (int row = 0; row < size; row++) {
+            for (int col = 0; col < size; col++) {
+                // If the cell has not been visited and is not empty (not null)
+                if (!visited[row][col] && cells[row][col] != null) {
+                    boolean[][] tempVisited = new boolean[size][size];
+                    // Get the size of the connected component for the current color
+                    int count = countConnected(row, col, cells[row][col], tempVisited);
+    
+                    // If this connected component is larger, update the max count and largest group
+                    if (count > maxConnectedCount) {
+                        maxConnectedCount = count;
+    
+                        // Copy tempVisited to largestGroup to track the largest group
+                        for (int i = 0; i < size; i++) {
+                            for (int j = 0; j < size; j++) {
+                                largestGroup[i][j] = tempVisited[i][j];
+                            }
+                        }
+                    }
+    
+                    
+                    for (int i = 0; i < size; i++) {
+                        for (int j = 0; j < size; j++) {
+                            if (tempVisited[i][j]) {
+                                visited[i][j] = true;
+
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    
+        // Print out the size of the largest connected component
+        System.out.println("Largest connected group size: ");
+        for (int row = 0; row < size; row++) {
+            for (int col = 0; col < size; col++) {
+                if (largestGroup[row][col]) {
+                    System.out.println("[" + row + ", " + col + "]");
+                }
+            }
+        }
+    }
+
+    
+
     public int calculateScore(int x, int y) {
         Color targetColor = cells[x][y];
         if (targetColor == null) return 0;
@@ -149,46 +221,15 @@ public class SameGameModel {
         return (int)Math.pow(connected - 1, 2);
     }
 
+
     public boolean isGameOver() {
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
-                if (isRemovable(i, j)) {
+                if (isRemovable(i, j) || isGameWon() != false) {
                     return false;
                 }
             }
         }
         return true;
     }
-
-    public void findMaxConnected(){
-        int result = 0;
-        int x;
-        int y;
-        boolean[][] visited = new boolean[size][size];
-        for(int i = 0; i < size; i++){
-            for(int j = 0; j < size; j++){
-                if(isRemovable(i, j)){
-                    if(calculateScore(i, j)> result){
-                        clearMarked(visited);
-                        result = calculateScore(i, j);
-                        countConnected(i, j, cells[i][j], visited);
-                        x = i;
-                        y = j;
-                    }
-                }
-            }
-        }
-
-        paintComponentMax(x, y, visited);
-    }
-    public void clearMarked(boolean[][] visited){
-        for(int i = 0; i < size; i++){
-            for(int j = 0; j < size; j++){
-                visited[i][j] = false;
-            }
-        }
-    }
-        
 }
-
-
