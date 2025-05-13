@@ -27,5 +27,17 @@ public class SameGameView extends JPanel {
             }
         }
     }
+
+    @Override
+    protected void paintComponentMax(int x, int y, boolean[][] visited){
+        for(int i = 0; i < size; i++){
+            for(int j = 0; j < size; j++){
+                if(visited[i][j]){
+                    
+                }
+            }
+        }
+
+    }
 }
 

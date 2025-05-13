@@ -5,10 +5,14 @@ public class SameGameModel {
     private final int BOX_SIZE = 60;
     private int size;
     private Color[][] cells;
+    private boolean[][] marked;
+    //private int row;
+    //private int col;
 
     public SameGameModel() {
         size = 10;
         cells = new Color[10][10];
+        marked = false;
         fillRandomColors();
     }
 
@@ -155,4 +159,36 @@ public class SameGameModel {
         }
         return true;
     }
+
+    public void findMaxConnected(){
+        int result = 0;
+        int x;
+        int y;
+        boolean[][] visited = new boolean[size][size];
+        for(int i = 0; i < size; i++){
+            for(int j = 0; j < size; j++){
+                if(isRemovable(i, j)){
+                    if(calculateScore(i, j)> result){
+                        clearMarked(visited);
+                        result = calculateScore(i, j);
+                        countConnected(i, j, cells[i][j], visited);
+                        x = i;
+                        y = j;
+                    }
+                }
+            }
+        }
+
+        paintComponentMax(x, y, visited);
+    }
+    public void clearMarked(boolean[][] visited){
+        for(int i = 0; i < size; i++){
+            for(int j = 0; j < size; j++){
+                visited[i][j] = false;
+            }
+        }
+    }
+        
 }
+
+

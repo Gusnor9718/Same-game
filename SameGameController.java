@@ -9,29 +9,29 @@ public class SameGameController extends JFrame {
     private AtomicInteger points;
     private JLabel scoreLabel;
 
-    // public void printPlayingField() {
-    //     for (int row = 0; row < sameGameModel.getSize(); row++) {
-    //         for (int col = 0; col < sameGameModel.getSize(); col++) {
-    //             Color cell = sameGameModel.getCell(row, col);
-    //             if (cell == null) {
-    //                 System.out.print(" . ");
-    //             } else if (cell.equals(Color.RED)) {
-    //                 System.out.print(" R ");
-    //             } else if (cell.equals(Color.BLUE)) {
-    //                 System.out.print(" B ");
-    //             } else if (cell.equals(Color.GREEN)) {
-    //                 System.out.print(" G ");
-    //             } else if (cell.equals(Color.YELLOW)) {
-    //                 System.out.print(" Y ");
-    //             } else if (cell.equals(Color.MAGENTA)) {
-    //                 System.out.print(" M ");
-    //             } else {
-    //                 System.out.print(" ? ");
-    //             }
-    //         }
-    //         System.out.println();
-    //     }
-    // }
+    public void printPlayingField() {
+        for (int row = 0; row < sameGameModel.getSize(); row++) {
+            for (int col = 0; col < sameGameModel.getSize(); col++) {
+                Color cell = sameGameModel.getCell(row, col);
+                if (cell == null) {
+                    System.out.print(" . ");
+                } else if (cell.equals(Color.RED)) {
+                    System.out.print(" R ");
+                } else if (cell.equals(Color.BLUE)) {
+                    System.out.print(" B ");
+                } else if (cell.equals(Color.GREEN)) {
+                    System.out.print(" G ");
+                } else if (cell.equals(Color.YELLOW)) {
+                    System.out.print(" Y ");
+                } else if (cell.equals(Color.MAGENTA)) {
+                    System.out.print(" M ");
+                } else {
+                    System.out.print(" ? ");
+                }
+            }
+            System.out.println();
+        }
+    }
 
     public SameGameController() {
         sameGameModel = new SameGameModel();
@@ -45,10 +45,12 @@ public class SameGameController extends JFrame {
         JButton easyMode = new JButton("Easy");
         JButton mediumMode = new JButton("Medium");
         JButton hardMode = new JButton("Hard");
+        JButton hint = new JButton("Hint");
 
         topPanel.add(easyMode);
         topPanel.add(mediumMode);
         topPanel.add(hardMode);
+        topPanel.add(hint);
         topPanel.add(scoreLabel);
 
         add(topPanel, BorderLayout.NORTH);
@@ -73,6 +75,12 @@ public class SameGameController extends JFrame {
             points.set(0);
             scoreLabel.setText("Points: 0");
             sameGameView.repaint();
+        });
+
+        hint.addActionListener(e -> {
+            int x = sameGameModel.findMaxConnected();
+            System.out.println(x);
+            //countConnected
         });
 
         sameGameView.addMouseListener(new MouseAdapter() {
