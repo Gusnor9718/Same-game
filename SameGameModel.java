@@ -7,11 +7,24 @@ public class SameGameModel {
     private final int BOX_SIZE = 60;
     private int size;
     private Color[][] cells;
+    private boolean[][] largestGroup;
+    private int maxConnectedCount;
+    
+    private List<SameGameObserver> observers = new ArrayList<>();
+
+    public void addObserver(SameGameObserver observer){
+        observers.add(observer);
+    }
+    public void notifyObservers(String soundType){
+        for(SameGameObserver o : observers){
+            o.onEvent(soundType);
+        }
+    }
+   
 
     public SameGameModel() {
         size = 10;
         cells = new Color[10][10];
-        marked = false;
         fillRandomColors();
         largestGroup = new boolean[size][size];  // Initialize the largest group tracker
        
@@ -232,4 +245,21 @@ public class SameGameModel {
         }
         return true;
     }
+    public boolean isGameWon(){
+      if(cells[size-1][0] == null){
+        return true;
+      }
+      return false;
+    }
+    
+
+    
+    
+    
+    
+
+   
+    
 }
+
+

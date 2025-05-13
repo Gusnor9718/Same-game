@@ -8,7 +8,7 @@ public class SameGameController extends JFrame {
     private SameGameView sameGameView;
     private AtomicInteger points;
     private JLabel scoreLabel;
-    sameGameModel.addObserver(new SoundObserver());
+    //sameGameModel.addObserver(new SoundObserver());
 
     public void printPlayingField() {
         for (int row = 0; row < sameGameModel.getSize(); row++) {
@@ -47,19 +47,13 @@ public class SameGameController extends JFrame {
         JButton easyMode = new JButton("Easy");
         JButton mediumMode = new JButton("Medium");
         JButton hardMode = new JButton("Hard");
-<<<<<<< HEAD
-=======
         JButton expertMode = new JButton("Expert");
->>>>>>> 1d9a0036c6b1043f0d9066c6ac2d22789aa485a8
         JButton hint = new JButton("Hint");
 
         topPanel.add(easyMode);
         topPanel.add(mediumMode);
         topPanel.add(hardMode);
-<<<<<<< HEAD
-=======
         topPanel.add(expertMode);
->>>>>>> 1d9a0036c6b1043f0d9066c6ac2d22789aa485a8
         topPanel.add(hint);
         topPanel.add(scoreLabel);
         
@@ -89,13 +83,6 @@ public class SameGameController extends JFrame {
             sameGameView.repaint();
         });
 
-<<<<<<< HEAD
-        hint.addActionListener(e -> {
-            int x = sameGameModel.findMaxConnected();
-            System.out.println(x);
-            //countConnected
-        });
-=======
         expertMode.addActionListener(e -> {
             sameGameModel.setDifficulty(5);
             points.set(0);
@@ -113,7 +100,6 @@ public class SameGameController extends JFrame {
       
     
 
->>>>>>> 1d9a0036c6b1043f0d9066c6ac2d22789aa485a8
 
         sameGameView.addMouseListener(new MouseAdapter() {
             @Override

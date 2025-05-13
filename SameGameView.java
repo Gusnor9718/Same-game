@@ -9,9 +9,6 @@ public class SameGameView extends JPanel {
         int size = sameGameModel.getSize() * sameGameModel.getBOX_SIZE();
         setPreferredSize(new Dimension(size, size));
     }
-    
-    
-   
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -36,18 +33,6 @@ public class SameGameView extends JPanel {
             }
         }
         sameGameModel.clearMarked();
-    }
-
-    @Override
-    protected void paintComponentMax(int x, int y, boolean[][] visited){
-        for(int i = 0; i < size; i++){
-            for(int j = 0; j < size; j++){
-                if(visited[i][j]){
-                    
-                }
-            }
-        }
-
     }
 }
 
