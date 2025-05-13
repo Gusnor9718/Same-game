@@ -77,7 +77,9 @@ public class SameGameModel {
 
     public boolean isRemovable(int x, int y) {
         Color targetColor = cells[x][y];
-        if (targetColor == null) return false;
+        if (targetColor == null) {
+            
+            return false;}
         boolean[][] visited = new boolean[size][size];
         return countConnected(x, y, targetColor, visited) >= 2;
     }

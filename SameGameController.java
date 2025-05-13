@@ -8,7 +8,7 @@ public class SameGameController extends JFrame {
     private SameGameView sameGameView;
     private AtomicInteger points;
     private JLabel scoreLabel;
-    //sameGameModel.addObserver(new SoundObserver());
+    
 
     public void printPlayingField() {
         for (int row = 0; row < sameGameModel.getSize(); row++) {
@@ -37,6 +37,7 @@ public class SameGameController extends JFrame {
     public SameGameController() {
     
         sameGameModel = new SameGameModel();
+        sameGameModel.addObserver(new SoundObserver());
         sameGameView = new SameGameView(sameGameModel);
         points = new AtomicInteger(0);
         scoreLabel = new JLabel("Points: " + points.get());
