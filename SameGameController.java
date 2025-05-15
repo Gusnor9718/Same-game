@@ -132,6 +132,8 @@ public class SameGameController extends JFrame {
                     System.out.println("Game is over, better luck next time!");
                 }
                 if(sameGameModel.isGameWon()){
+                    int b = points.get();
+                    sameGameModel.uppdateHighScore(b);
                     System.out.println("Winner");
                 }
 

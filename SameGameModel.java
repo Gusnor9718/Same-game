@@ -9,7 +9,7 @@ public class SameGameModel {
     private Color[][] cells;
     private boolean[][] largestGroup;
     private int maxConnectedCount;
-    
+    private SameGameHighScore highScore;
     private List<SameGameObserver> observers = new ArrayList<>();
 
     public void addObserver(SameGameObserver observer){
@@ -254,14 +254,22 @@ public class SameGameModel {
       return false;
     }
     
+    public SameGameHighScore getHighScore(){
+        return highScore;
+    }
+    public void uppdateHighScore(int Score){
+        if(highScore == null){
+            return;
+        }
+        if(Score < highScore.getScore()){
+            return;
+        }
+        else{
+            highScore.setScore(Score);
+            highScore.save();
+        }
+    }
 
-    
-    
-    
-    
-
-   
-    
 }
 
 
