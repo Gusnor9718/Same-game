@@ -6,6 +6,7 @@ import javax.swing.*;
 public class SameGameController extends JFrame {
     private SameGameModel sameGameModel;
     private SameGameView sameGameView;
+    private SameGameHighScore sameGameHighScore;
     private AtomicInteger points;
     private JLabel scoreLabel;
     
@@ -41,6 +42,7 @@ public class SameGameController extends JFrame {
         sameGameView = new SameGameView(sameGameModel);
         points = new AtomicInteger(0);
         scoreLabel = new JLabel("Points: " + points.get());
+        SameGameHighScore test = SameGameHighScore.load();
 
         setLayout(new BorderLayout());
 
@@ -50,6 +52,12 @@ public class SameGameController extends JFrame {
         JButton hardMode = new JButton("Hard");
         JButton expertMode = new JButton("Expert");
         JButton hint = new JButton("Hint");
+        JTextField highScore = new JTextField("High Score: " + sameGameModel.getHighScore().getScore(), 12);
+        highScore.setEditable(false);
+        highScore.setBorder(null); // optional
+
+
+        
 
         topPanel.add(easyMode);
         topPanel.add(mediumMode);
@@ -57,6 +65,7 @@ public class SameGameController extends JFrame {
         topPanel.add(expertMode);
         topPanel.add(hint);
         topPanel.add(scoreLabel);
+        topPanel.add(highScore);
         
 
         add(topPanel, BorderLayout.NORTH);
@@ -134,6 +143,7 @@ public class SameGameController extends JFrame {
                 if(sameGameModel.isGameWon()){
                     int b = points.get();
                     sameGameModel.uppdateHighScore(b);
+                    
                     System.out.println("Winner");
                 }
 

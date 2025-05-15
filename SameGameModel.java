@@ -11,6 +11,7 @@ public class SameGameModel {
     private int maxConnectedCount;
     private SameGameHighScore highScore;
     private List<SameGameObserver> observers = new ArrayList<>();
+    
 
     public void addObserver(SameGameObserver observer){
         observers.add(observer);
@@ -27,7 +28,10 @@ public class SameGameModel {
         cells = new Color[10][10];
         fillRandomColors();
         largestGroup = new boolean[size][size];  // Initialize the largest group tracker
-       
+        highScore = SameGameHighScore.load();
+        if (highScore == null) {
+            highScore = new SameGameHighScore(0);
+        }    
     }
 
         
@@ -258,8 +262,10 @@ public class SameGameModel {
         return highScore;
     }
     public void uppdateHighScore(int Score){
+        highScore = SameGameHighScore.load();
+
         if(highScore == null){
-            return;
+            highScore = new SameGameHighScore(0);
         }
         if(Score < highScore.getScore()){
             return;
