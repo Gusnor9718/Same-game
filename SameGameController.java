@@ -128,7 +128,7 @@ public class SameGameController extends JFrame {
                     System.out.println("Field after move:");
                     
 
-                    System.out.println(sameGameModel.emptyColumn());
+                    //System.out.println(sameGameModel.emptyColumn());
                 } else {
                     System.out.println("Cell at (" + row + ", " + col + ") is not removable.");
                 }

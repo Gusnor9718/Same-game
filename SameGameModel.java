@@ -95,6 +95,7 @@ public class SameGameModel {
 
         removeConnected(x, y, targetColor, visited);
         updatePosistion();
+        emptyColumn();
         notifyObservers("group_removed");
         notifyObservers("print");
     }
