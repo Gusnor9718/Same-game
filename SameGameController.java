@@ -11,8 +11,7 @@ public class SameGameController extends JFrame {
     private JLabel scoreLabel;
     
 
-    public void printPlayingField() {
-        for (int row = 0; row < sameGameModel.getSize(); row++) {
+   /*    for (int row = 0; row < sameGameModel.getSize(); row++) {
             for (int col = 0; col < sameGameModel.getSize(); col++) {
                 Color cell = sameGameModel.getCell(row, col);
                 if (cell == null) {
@@ -33,12 +32,13 @@ public class SameGameController extends JFrame {
             }
             System.out.println();
         }
-    }
+    }*/
 
     public SameGameController() {
     
         sameGameModel = new SameGameModel();
         sameGameModel.addObserver(new SoundObserver());
+        sameGameModel.addObserver(new SameGamePrintObserver(sameGameModel));
         sameGameView = new SameGameView(sameGameModel);
         points = new AtomicInteger(0);
         scoreLabel = new JLabel("Points: " + points.get());
@@ -107,10 +107,6 @@ public class SameGameController extends JFrame {
         });
       
         
-      
-    
-
-
         sameGameView.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -130,7 +126,8 @@ public class SameGameController extends JFrame {
                     sameGameView.repaint();
 
                     System.out.println("Field after move:");
-                    printPlayingField();
+                    
+
                     System.out.println(sameGameModel.emptyColumn());
                 } else {
                     System.out.println("Cell at (" + row + ", " + col + ") is not removable.");

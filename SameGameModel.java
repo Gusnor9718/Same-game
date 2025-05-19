@@ -96,6 +96,7 @@ public class SameGameModel {
         removeConnected(x, y, targetColor, visited);
         updatePosistion();
         notifyObservers("group_removed");
+        notifyObservers("print");
     }
 
     public void updatePosistion(){
@@ -275,6 +276,17 @@ public class SameGameModel {
             highScore.save();
         }
     }
+
+    public Color[][] getBoard() {
+    Color[][] copy = new Color[size][size];
+    for (int x = 0; x < size; x++) {
+        for (int y = 0; y < size; y++) {
+            copy[x][y] = cells[x][y];
+        }
+    }
+    return copy;
+}
+
 
 }
 
