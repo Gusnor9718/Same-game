@@ -1,5 +1,4 @@
 import java.awt.*;
-import java.awt.event.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.swing.*;
 
@@ -9,6 +8,8 @@ public class SameGameController extends JFrame {
     private SameGameHighScore sameGameHighScore;
     private AtomicInteger points;
     private JLabel scoreLabel;
+    private GameInputStrategy inputStrategy;
+
     
 
    /*    for (int row = 0; row < sameGameModel.getSize(); row++) {
@@ -43,6 +44,8 @@ public class SameGameController extends JFrame {
         points = new AtomicInteger(0);
         scoreLabel = new JLabel("Points: " + points.get());
         SameGameHighScore test = SameGameHighScore.load();
+
+        setInputStrategy(new MouseInputStrategy());
 
         setLayout(new BorderLayout());
 
@@ -106,7 +109,7 @@ public class SameGameController extends JFrame {
 
         });
       
-        
+          /* 
         sameGameView.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -147,7 +150,7 @@ public class SameGameController extends JFrame {
 
             }
         });
-
+*/
         pack();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
@@ -188,4 +191,14 @@ public class SameGameController extends JFrame {
     public void setScoreLabel(JLabel scoreLabel) {
         this.scoreLabel = scoreLabel;
     }
+    public void setInputStrategy(GameInputStrategy newStrategy) {
+        if (inputStrategy != null) {
+            inputStrategy.unregister(this, sameGameModel, sameGameView);
+        }
+        inputStrategy = newStrategy;
+        if (inputStrategy != null) {
+            inputStrategy.register(this, sameGameModel, sameGameView);
+        }
+    }
+    
 }
