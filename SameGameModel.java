@@ -3,8 +3,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+
+/**
+ * Represents the game model for the SameGame application.
+ * It manages the game board, game logic, scoring, difficulty,
+ * and observers for events like sound and printing.
+ * 
+ * The board is represented as a 2D array of Color objects,
+ * and the model supports removing groups of connected cells
+ * of the same color, calculating scores, and tracking high scores.
+ */
 public class SameGameModel {
-    private final int BOX_SIZE = 60;
+    private final int BOX_SIZE = 70;
     private int size;
     private Color[][] cells;
     private boolean[][] largestGroup;
@@ -12,16 +22,28 @@ public class SameGameModel {
     private SameGameHighScore highScore;
     private List<SameGameObserver> observers = new ArrayList<>();
     
-
+  /**
+     * Adds an observer to the model.
+     * @param observer the observer to be added
+     */
     public void addObserver(SameGameObserver observer){
         observers.add(observer);
     }
+    /**
+     /**
+     * Notifies all registered observers about a game event.
+     * @param soundType the type of event to notify observers about
+     */
     public void notifyObservers(String soundType){
         for(SameGameObserver o : observers){
             o.onEvent(soundType);
         }
     }
-   
+     /**
+     * Creates a new SameGameModel instance, initializes the board size to 10x10,
+     * fills the board randomly with colors, and loads the high score.
+     * 
+     */
 
     public SameGameModel() {
         size = 10;
@@ -33,8 +55,10 @@ public class SameGameModel {
             highScore = new SameGameHighScore(0);
         }    
     }
-
-        
+    
+    /**
+     * Fills the board randomly with colors from a fixed palette.
+     */    
     private void fillRandomColors() {
         Color[] palette = {Color.RED, Color.BLUE, Color.GREEN, Color.YELLOW, Color.MAGENTA};
         Random rand = new Random();
@@ -45,7 +69,11 @@ public class SameGameModel {
             }
         }
     }
-
+/**
+     * 
+     *  @param val sets difficulty 
+     * @throws IllegalArgumentException if difficulty is out of bounds
+     */
     public void setDifficulty(int val){
        
          if (val < 0 || val > 5) {
@@ -63,15 +91,27 @@ public class SameGameModel {
             }
         }
     }
-
+  /**
+     * Returns the fixed size of each cell box.
+     * @return the box size in pixels
+     */
     public int getBOX_SIZE() {
         return BOX_SIZE;
     }
-
+     /**
+     * Returns the size of the board (number of rows and columns).
+     * @return the board size
+     */
     public int getSize() {
         return size;
     }
 
+  /**
+     * Returns the color of the cell at a given position.
+     * @param row the row index
+     * @param col the column index
+     * @return the Color of the cell, or null if out of bounds
+     */
     public Color getCell(int row, int col) {
         if (row >= 0 && col >= 0 && row < size && col < size) {
             return cells[row][col];
@@ -79,6 +119,12 @@ public class SameGameModel {
         return null;
     }
 
+      /**
+     * @param row the row index
+     * @param col the column index
+     * @return true if removable, false otherwise
+     * 
+     */
     public boolean isRemovable(int x, int y) {
         Color targetColor = cells[x][y];
         if (targetColor == null) {
@@ -88,6 +134,14 @@ public class SameGameModel {
         return countConnected(x, y, targetColor, visited) >= 2;
     }
 
+ /**
+ * Removes the group of connected cells of the same color starting at (x, y).
+ * After removal, the board is updated by collapsing cells down and shifting columns left if empty.
+ * Observers are notified of the group removal and a print event.
+ * 
+ * @param x the row index of the cell to remove group from
+ * @param y the column index of the cell to remove group from
+ */
     public void removeGroup(int x, int y) {
         Color targetColor = cells[x][y];
         if (targetColor == null) return;
@@ -99,7 +153,10 @@ public class SameGameModel {
         notifyObservers("group_removed");
         notifyObservers("print");
     }
-
+/**
+ * Updates the board by moving cells downward to fill null spaces.
+ * Iterates from bottom to top, for each column moving cells down to replace nulls.
+ */
     public void updatePosistion(){
         for (int row = size - 1; row > 0; row--) {
             for(int col = 0; col < size; col++){
@@ -117,6 +174,11 @@ public class SameGameModel {
         }
     }
 
+    /**
+ * Checks for empty columns at the bottom row and shifts columns left to fill any empty column.
+ * 
+ * @return a message indicating if any columns were shifted or if no empty columns were found, only for debugging and building the logic can be removed.
+ */
     public String emptyColumn() {
         for (int col = size-1; col >= 0; col--) {
             if (cells[size - 1][col] == null) {
@@ -126,7 +188,12 @@ public class SameGameModel {
         }
         return "No empty columns in the last row";
     }
-
+/**
+ * Shifts all columns to the left starting from the specified empty column index.
+ * The last column is filled with nulls after shifting.
+ * 
+ * @param emptyColIndex the index of the column that is empty and to start shifting from
+ */
     public void shiftColumnsLeftFrom(int emptyColIndex) {
         for (int col = emptyColIndex; col < size - 1; col++) {
             for (int row = 0; row < size; row++) {
@@ -138,6 +205,16 @@ public class SameGameModel {
         }
     }
 
+   
+/**
+ * Recursively removes connected cells of the same color starting from (x, y).
+ * Marks visited cells to avoid cycles and sets cells to null to indicate removal.
+ * 
+ * @param x current row index
+ * @param y current column index
+ * @param targetColor the color to match for removal
+ * @param visited a 2D boolean array tracking visited cells
+ */
     private void removeConnected(int x, int y, Color targetColor, boolean[][] visited) {
         if (x < 0 || y < 0 || x >= size || y >= size) return;
         if (visited[x][y]) return;
@@ -152,6 +229,16 @@ public class SameGameModel {
         removeConnected(x, y - 1, targetColor, visited);
     }
 
+    /**
+ * Recursively counts connected cells of the same color starting at (x, y).
+ * Marks visited cells to avoid counting duplicates.
+ * 
+ * @param x current row index
+ * @param y current column index
+ * @param targetColor the color to match for counting
+ * @param visited a 2D boolean array tracking visited cells
+ * @return the number of connected cells of the target color
+ */
     private int countConnected(int x, int y, Color targetColor, boolean[][] visited) {
         if (x < 0 || y < 0 || x >= size || y >= size) return 0;
         if (visited[x][y]) return 0;
