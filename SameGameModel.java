@@ -253,10 +253,21 @@ public class SameGameModel {
             + countConnected(x, y - 1, targetColor, visited);
     }
 
+    /**
+ * Checks if the specified cell is part of the largest connected group.
+ *
+ * @param row the row index of the cell
+ * @param col the column index of the cell
+ * @return true if the cell is part of the largest connected group, false otherwise
+ */
     public boolean isMarked(int row, int col) {
 
         return largestGroup[row][col];
     }
+    /**
+ * Clears the marking of the largest connected group.
+ * Sets all values in largestGroup to false.
+ */
     public void clearMarked() {
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
@@ -265,7 +276,10 @@ public class SameGameModel {
         }
     }
     
-
+/**
+ * Identifies and stores the largest connected group of same-colored cells.
+ * Also prints the coordinates of the cells in the largest group.
+ */
     public void findLargestConnectedComponent() {
         maxConnectedCount = 0;  
         largestGroup = new boolean[size][size];  // Reset the largest group tracker
@@ -317,7 +331,14 @@ public class SameGameModel {
     }
 
     
-
+/**
+ * Calculates the score based on the size of the connected component
+ * starting from cell (x, y). A valid group must have 2 or more cells.
+ *
+ * @param x the row index of the cell
+ * @param y the column index of the cell
+ * @return the calculated score; 0 if no valid group,if valid group calculate score by (n-1)^2 
+ */
     public int calculateScore(int x, int y) {
         Color targetColor = cells[x][y];
         if (targetColor == null) return 0;
@@ -329,7 +350,12 @@ public class SameGameModel {
         return (int)Math.pow(connected - 1, 2);
     }
 
-
+/**
+ * Checks if the game is over.
+ * The game is not over if there's at least one removable group or the game is won.
+ *
+ * @return true if the game is over, false otherwise
+ */
     public boolean isGameOver() {
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
@@ -340,16 +366,32 @@ public class SameGameModel {
         }
         return true;
     }
+    /**
+ * Checks if the game is over.
+ * The game is not over if there's at least one removable group or the game is won.
+ *
+ * @return true if the game is over, false otherwise
+ */
     public boolean isGameWon(){
       if(cells[size-1][0] == null){
         return true;
       }
       return false;
     }
-    
+    /**
+ * Gets the current high score object.
+ *
+ * @return the current high score
+ */
     public SameGameHighScore getHighScore(){
         return highScore;
     }
+
+/**
+ * Updates the high score if the given score is greater than the current high score.
+ *
+ * @param Score the score to compare and possibly update
+ */
     public void uppdateHighScore(int Score){
         highScore = SameGameHighScore.load();
 
@@ -364,7 +406,11 @@ public class SameGameModel {
             highScore.save();
         }
     }
-
+/**
+ * Returns a copy of the current game board.
+ *
+ * @return a 2D array copy of the board with Color objects
+ */
     public Color[][] getBoard() {
     Color[][] copy = new Color[size][size];
     for (int x = 0; x < size; x++) {
