@@ -58,7 +58,26 @@ public class SameGameView extends JPanel {
             }
         }
 
-        // Clear the marked cells after drawing
+        
         sameGameModel.clearMarked();
+        if (sameGameModel.isGameWon()) {
+            g.setColor(Color.BLACK);
+            g.setFont(new Font("SansSerif", Font.BOLD, 48));
+            FontMetrics fm = g.getFontMetrics();
+            String message = "Winner!";
+            int x = (getWidth() - fm.stringWidth(message)) / 2;
+            int y = getHeight() / 2;
+            g.drawString(message, x, y);
+        }
+        if(sameGameModel.isGameOver()){
+            g.setColor(Color.BLACK);
+            g.setFont(new Font("SansSerif", Font.BOLD, 48));
+            FontMetrics fm = g.getFontMetrics();
+            String message = "You lost!";
+            int x = (getWidth() - fm.stringWidth(message)) / 2;
+            int y = getHeight() / 2;
+            g.drawString(message, x, y);
+
+        }
     }
 }
