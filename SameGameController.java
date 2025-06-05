@@ -10,33 +10,14 @@ public class SameGameController extends JFrame {
     private JLabel scoreLabel;
     private GameInputStrategy inputStrategy;
 
-    
-
-   /*    for (int row = 0; row < sameGameModel.getSize(); row++) {
-            for (int col = 0; col < sameGameModel.getSize(); col++) {
-                Color cell = sameGameModel.getCell(row, col);
-                if (cell == null) {
-                    System.out.print(" . ");
-                } else if (cell.equals(Color.RED)) {
-                    System.out.print(" R ");
-                } else if (cell.equals(Color.BLUE)) {
-                    System.out.print(" B ");
-                } else if (cell.equals(Color.GREEN)) {
-                    System.out.print(" G ");
-                } else if (cell.equals(Color.YELLOW)) {
-                    System.out.print(" Y ");
-                } else if (cell.equals(Color.MAGENTA)) {
-                    System.out.print(" M ");
-                } else {
-                    System.out.print(" ? ");
-                }
-            }
-            System.out.println();
-        }
-    }*/
-
     public SameGameController() {
-    
+        /**
+         * Initialize the game model
+         * Attach observers to respond to model changes for sound and log printing
+         * Create the view component for board
+         * initionilys the start score of 0
+         * 
+         */
         sameGameModel = new SameGameModel();
         sameGameModel.addObserver(new SoundObserver());
         sameGameModel.addObserver(new SameGamePrintObserver(sameGameModel));
@@ -49,31 +30,48 @@ public class SameGameController extends JFrame {
 
         setLayout(new BorderLayout());
 
+        /**
+         * Create the top panel with FlowLayout to hold control buttons and score display 
+         * Creating difficulty selection buttons
+         * Create a hint for gameplay assistance
+         */
         JPanel topPanel = new JPanel(new FlowLayout());
         JButton easyMode = new JButton("Easy");
         JButton mediumMode = new JButton("Medium");
         JButton hardMode = new JButton("Hard");
         JButton expertMode = new JButton("Expert");
         JButton hint = new JButton("Hint");
+        /**
+         * Display the high score using a non-editable text field
+         * removes the border for cleaner UI
+         */
         JTextField highScore = new JTextField("High Score: " + sameGameModel.getHighScore().getScore(), 12);
         highScore.setEditable(false);
         highScore.setBorder(null); // optional
-
-
         
-
+        /**
+        * Add all created buttons and labels to the top panel
+        * - Difficulty buttons allow the user to select game level
+        * - Hint button provides gameplay hints
+        * - Score and high score displays show the current and best scores
+        */
         topPanel.add(easyMode);
         topPanel.add(mediumMode);
         topPanel.add(hardMode);
         topPanel.add(expertMode);
         topPanel.add(hint);
         topPanel.add(scoreLabel);
-        topPanel.add(highScore);
-        
+        topPanel.add(highScore);       
 
         add(topPanel, BorderLayout.NORTH);
         add(sameGameView, BorderLayout.CENTER);
-
+        /**
+         * adds actionListeners to prementiond buttons with argument of @param e
+         * sets difficulty (number of colors) depending on mode(easy = 2, medium = 3, hard = 4, expert = 5)
+         * @param points is set to 0 for new game
+         * @param scoreLable is set to show (Points: 0)
+         * repaints @param sameGameView to corespond with current difficulty
+         */
         easyMode.addActionListener(e -> {
             sameGameModel.setDifficulty(2);
             points.set(0);
@@ -102,6 +100,9 @@ public class SameGameController extends JFrame {
             scoreLabel.setText("Points: 0");
             sameGameView.repaint();
         });
+        /**
+         * 
+         */
         hint.addActionListener(e -> {
 
             sameGameModel.findLargestConnectedComponent();
