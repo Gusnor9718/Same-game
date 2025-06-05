@@ -69,6 +69,10 @@ public class SameGameModel {
             }
         }
     }
+
+    public void setCell(int col, int row, Color c){
+        cells[row][col] = c;
+    }
 /**
      * 
      *  @param val sets difficulty 
