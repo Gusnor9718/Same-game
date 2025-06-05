@@ -2,6 +2,11 @@ import java.awt.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.swing.*;
 
+/**
+ * The SameGameController class is the main controller for the SameGame application.
+ * It sets up the user interface, initializes the model and view, handles user interaction,
+ * and manages game observers and input strategies.
+ */
 public class SameGameController extends JFrame {
     private SameGameModel sameGameModel;
     private SameGameView sameGameView;
@@ -10,57 +15,35 @@ public class SameGameController extends JFrame {
     private JLabel scoreLabel;
     private GameInputStrategy inputStrategy;
 
-    
-
-   /*    for (int row = 0; row < sameGameModel.getSize(); row++) {
-            for (int col = 0; col < sameGameModel.getSize(); col++) {
-                Color cell = sameGameModel.getCell(row, col);
-                if (cell == null) {
-                    System.out.print(" . ");
-                } else if (cell.equals(Color.RED)) {
-                    System.out.print(" R ");
-                } else if (cell.equals(Color.BLUE)) {
-                    System.out.print(" B ");
-                } else if (cell.equals(Color.GREEN)) {
-                    System.out.print(" G ");
-                } else if (cell.equals(Color.YELLOW)) {
-                    System.out.print(" Y ");
-                } else if (cell.equals(Color.MAGENTA)) {
-                    System.out.print(" M ");
-                } else {
-                    System.out.print(" ? ");
-                }
-            }
-            System.out.println();
-        }
-    }*/
-
+    /**
+     * Constructs a SameGameController and initializes the game GUI, model, view, and observers.
+     */
     public SameGameController() {
-    
         sameGameModel = new SameGameModel();
-        sameGameModel.addObserver(new SoundObserver());
-        sameGameModel.addObserver(new SameGamePrintObserver(sameGameModel));
+        sameGameModel.addObserver(new SoundObserver());                          // Add sound observer
+        sameGameModel.addObserver(new SameGamePrintObserver(sameGameModel));    // Add console print observer
+
         sameGameView = new SameGameView(sameGameModel);
         points = new AtomicInteger(0);
         scoreLabel = new JLabel("Points: " + points.get());
-        SameGameHighScore test = SameGameHighScore.load();
 
-        setInputStrategy(new MouseInputStrategy());
+        SameGameHighScore test = SameGameHighScore.load(); // Presumably for persistence or test purposes
+
+        setInputStrategy(new MouseInputStrategy()); // Default input strategy
 
         setLayout(new BorderLayout());
 
+        // Top panel with controls and score
         JPanel topPanel = new JPanel(new FlowLayout());
         JButton easyMode = new JButton("Easy");
         JButton mediumMode = new JButton("Medium");
         JButton hardMode = new JButton("Hard");
         JButton expertMode = new JButton("Expert");
         JButton hint = new JButton("Hint");
+
         JTextField highScore = new JTextField("High Score: " + sameGameModel.getHighScore().getScore(), 12);
         highScore.setEditable(false);
-        highScore.setBorder(null); // optional
-
-
-        
+        highScore.setBorder(null); // Optional: makes it look like a label
 
         topPanel.add(easyMode);
         topPanel.add(mediumMode);
@@ -69,11 +52,11 @@ public class SameGameController extends JFrame {
         topPanel.add(hint);
         topPanel.add(scoreLabel);
         topPanel.add(highScore);
-        
 
         add(topPanel, BorderLayout.NORTH);
         add(sameGameView, BorderLayout.CENTER);
 
+        // Difficulty buttons logic
         easyMode.addActionListener(e -> {
             sameGameModel.setDifficulty(2);
             points.set(0);
@@ -92,7 +75,6 @@ public class SameGameController extends JFrame {
             sameGameModel.setDifficulty(4);
             points.set(0);
             scoreLabel.setText("Points: 0");
-            
             sameGameView.repaint();
         });
 
@@ -102,63 +84,28 @@ public class SameGameController extends JFrame {
             scoreLabel.setText("Points: 0");
             sameGameView.repaint();
         });
-        hint.addActionListener(e -> {
 
+        // Hint button logic
+        hint.addActionListener(e -> {
             sameGameModel.findLargestConnectedComponent();
             sameGameView.repaint();
-
         });
-      
-          /* 
-        sameGameView.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                int x = e.getX();
-                int y = e.getY();
-                int row = y / sameGameModel.getBOX_SIZE();
-                int col = x / sameGameModel.getBOX_SIZE();
-                
 
-                if (sameGameModel.isRemovable(row, col)) {
-                    int score = sameGameModel.calculateScore(row, col);
-
-                    sameGameModel.removeGroup(row, col);
-                    points.addAndGet(score);
-                    scoreLabel.setText("Points: " + points.get());
-                  
-                    sameGameView.repaint();
-
-                    System.out.println("Field after move:");
-                    
-
-                    //System.out.println(sameGameModel.emptyColumn());
-                } else {
-                    System.out.println("Cell at (" + row + ", " + col + ") is not removable.");
-                }
-
-                if (sameGameModel.isGameOver()) {
-                   
-                    System.out.println("Game is over, better luck next time!");
-                }
-                if(sameGameModel.isGameWon()){
-                    int b = points.get();
-                    sameGameModel.uppdateHighScore(b);
-                    
-                    System.out.println("Winner");
-                }
-
-
-            }
-        });
-*/
-        pack();
+        pack(); // Sizes the frame to fit the preferred size of its components
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
     }
 
+    /**
+     * Launches the SameGame application.
+     *
+     * @param args Command-line arguments (unused).
+     */
     public static void main(String[] args) {
         new SameGameController();
     }
+
+    // Getter and setter methods
 
     public SameGameModel getSameGameModel() {
         return sameGameModel;
@@ -191,6 +138,12 @@ public class SameGameController extends JFrame {
     public void setScoreLabel(JLabel scoreLabel) {
         this.scoreLabel = scoreLabel;
     }
+
+    /**
+     * Sets a new input strategy and re-registers input listeners accordingly.
+     *
+     * @param newStrategy The new GameInputStrategy to use.
+     */
     public void setInputStrategy(GameInputStrategy newStrategy) {
         if (inputStrategy != null) {
             inputStrategy.unregister(this, sameGameModel, sameGameView);
@@ -200,5 +153,4 @@ public class SameGameController extends JFrame {
             inputStrategy.register(this, sameGameModel, sameGameView);
         }
     }
-    
 }

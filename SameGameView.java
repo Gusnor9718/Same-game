@@ -27,13 +27,13 @@ public class SameGameView extends JPanel {
     }
 
     /**
-     * Paints the game board.
+     * Paints the game board
      * 
      * Each cell is drawn as a filled oval using its color. If the cell is marked,
      * a black outline is drawn around it to distinguish it as part of the largest group.
      * 
      * After painting, all marks are cleared from the model.
-     *
+     * 
      * @param g the Graphics object used for drawing
      */
     @Override
