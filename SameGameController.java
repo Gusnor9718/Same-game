@@ -15,10 +15,21 @@ public class SameGameController extends JFrame {
     private JLabel scoreLabel;
     private GameInputStrategy inputStrategy;
 
+<<<<<<< HEAD
     /**
      * Constructs a SameGameController and initializes the game GUI, model, view, and observers.
      */
     public SameGameController() {
+=======
+    public SameGameController() {
+        /**
+         * Initialize the game model
+         * Attach observers to respond to model changes for sound and log printing
+         * Create the view component for board
+         * initionilys the start score of 0
+         * 
+         */
+>>>>>>> eb294fa7a3896c86a1b383ede1bd8b1e161f98e5
         sameGameModel = new SameGameModel();
         sameGameModel.addObserver(new SoundObserver());                          // Add sound observer
         sameGameModel.addObserver(new SameGamePrintObserver(sameGameModel));    // Add console print observer
@@ -33,30 +44,69 @@ public class SameGameController extends JFrame {
 
         setLayout(new BorderLayout());
 
+<<<<<<< HEAD
         // Top panel with controls and score
+=======
+        /**
+         * Create the top panel with FlowLayout to hold control buttons and score display 
+         * Creating difficulty selection buttons
+         * Create a hint for gameplay assistance
+         */
+>>>>>>> eb294fa7a3896c86a1b383ede1bd8b1e161f98e5
         JPanel topPanel = new JPanel(new FlowLayout());
         JButton easyMode = new JButton("Easy");
         JButton mediumMode = new JButton("Medium");
         JButton hardMode = new JButton("Hard");
         JButton expertMode = new JButton("Expert");
         JButton hint = new JButton("Hint");
+<<<<<<< HEAD
 
         JTextField highScore = new JTextField("High Score: " + sameGameModel.getHighScore().getScore(), 12);
         highScore.setEditable(false);
         highScore.setBorder(null); // Optional: makes it look like a label
 
+=======
+        /**
+         * Display the high score using a non-editable text field
+         * removes the border for cleaner UI
+         */
+        JTextField highScore = new JTextField("High Score: " + sameGameModel.getHighScore().getScore(), 12);
+        highScore.setEditable(false);
+        highScore.setBorder(null); // optional
+        
+        /**
+        * Add all created buttons and labels to the top panel
+        * - Difficulty buttons allow the user to select game level
+        * - Hint button provides gameplay hints
+        * - Score and high score displays show the current and best scores
+        */
+>>>>>>> eb294fa7a3896c86a1b383ede1bd8b1e161f98e5
         topPanel.add(easyMode);
         topPanel.add(mediumMode);
         topPanel.add(hardMode);
         topPanel.add(expertMode);
         topPanel.add(hint);
         topPanel.add(scoreLabel);
+<<<<<<< HEAD
         topPanel.add(highScore);
 
         add(topPanel, BorderLayout.NORTH);
         add(sameGameView, BorderLayout.CENTER);
 
         // Difficulty buttons logic
+=======
+        topPanel.add(highScore);       
+
+        add(topPanel, BorderLayout.NORTH);
+        add(sameGameView, BorderLayout.CENTER);
+        /**
+         * adds actionListeners to prementiond buttons with argument of @param e
+         * sets difficulty (number of colors) depending on mode(easy = 2, medium = 3, hard = 4, expert = 5)
+         * @param points is set to 0 for new game
+         * @param scoreLable is set to show (Points: 0)
+         * repaints @param sameGameView to corespond with current difficulty
+         */
+>>>>>>> eb294fa7a3896c86a1b383ede1bd8b1e161f98e5
         easyMode.addActionListener(e -> {
             sameGameModel.setDifficulty(2);
             points.set(0);
@@ -84,6 +134,13 @@ public class SameGameController extends JFrame {
             scoreLabel.setText("Points: 0");
             sameGameView.repaint();
         });
+<<<<<<< HEAD
+=======
+        /**
+         * 
+         */
+        hint.addActionListener(e -> {
+>>>>>>> eb294fa7a3896c86a1b383ede1bd8b1e161f98e5
 
         // Hint button logic
         hint.addActionListener(e -> {
